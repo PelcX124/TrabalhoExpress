@@ -1,0 +1,73 @@
+@baseUrl = http://localhost:3000
+
+### GET - Listar músicas
+
+GET {{baseUrl}}/api/musicas
+
+
+### GET - Buscar música existente
+
+GET {{baseUrl}}/api/musicas/1
+
+
+### GET - Buscar música inexistente
+
+GET {{baseUrl}}/api/musicas/999
+
+
+### POST - Criar música
+
+POST {{baseUrl}}/api/musicas
+Content-Type: application/json
+
+{
+    "nome": "Smells Like Teen Spirit",
+    "artista": "Nirvana"
+}
+
+
+### POST - Sem artista
+
+POST {{baseUrl}}/api/musicas
+Content-Type: application/json
+
+{
+    "nome": "Faltando artista"
+}
+
+
+### PUT - Atualizar
+
+PUT {{baseUrl}}/api/musicas/1
+Content-Type: application/json
+
+{
+    "nome": "My Hero (Live)",
+    "artista": "Foo Fighters (Wembley 2008)"
+}
+
+
+### PUT - Música inexistente
+
+PUT {{baseUrl}}/api/musicas/999
+Content-Type: application/json
+
+{
+    "nome": "Nao existe",
+    "artista": "Ninguem"
+}
+
+
+### DELETE - Remover
+
+DELETE {{baseUrl}}/api/musicas/2
+
+
+### DELETE - Música inexistente
+
+DELETE {{baseUrl}}/api/musicas/999
+
+
+### GET - Estado final
+
+GET {{baseUrl}}/api/musicas
