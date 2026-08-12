@@ -1,8 +1,9 @@
-class Parte {
-    constructor(parte, tempo) {
-        this.parte = parte;
-        this.tempo = tempo;
+class Parte{
+    constructor(letra, tempoEspera){
+        this.letra = letra;
+        this.tempoEspera = tempoEspera;
     }
+
 }
 
-module.exports = { Parte };
+module.exports = {Parte};

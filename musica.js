@@ -1,20 +1,41 @@
-const { Parte } = require('./parte');
-
 class Musica {
-    constructor(nome, artista) {
-        this.id = null;
+
+    constructor(nome, artista, id) {
         this.nome = nome;
         this.artista = artista;
-        this.partes = [];
+        this.partes = []; 
+        this.parte = ""
+        if(!id){ 
+            this.id=null;
+        }else{
+            this.id = id;
+        }
     }
 
-    addParte(parte, tempo) {
-        const novaParte = new Parte(parte, tempo);
+    addParte(letra, tempo) { 
+        try {
+            if( tempo === undefined || tempo === null ){
+                throw new Error("Parte da Musica com problema!");
+                
+            }
+            this.parte = {letra, tempo}
 
-        this.partes.push(novaParte);
+            this.partes.push(this.parte);
 
-        return novaParte;
+        } catch (error) {
+            console.log("Erro ao addParte: " + error.message);
+        }
+    }
+
+    getLetraInteira(){
+
+        let letra = "";
+
+        this.partes.forEach((parte) => {
+            letra += parte.letra;
+        });
+        return letra;
     }
 }
 
-module.exports = { Musica };
+module.exports = {Musica};

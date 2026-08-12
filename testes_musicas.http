@@ -1,22 +1,26 @@
 @baseUrl = http://localhost:3000
 
-### GET - Listar músicas
 
+### ============================================
+### TESTES DA API DO KARAOKÊ
+### ============================================
+
+
+### 1. GET - Listar todas as músicas
 GET {{baseUrl}}/api/musicas
 
 
-### GET - Buscar música existente
-
+### 2. GET - Buscar música por ID existente
 GET {{baseUrl}}/api/musicas/1
 
 
-### GET - Buscar música inexistente
-
+### 3. GET - Buscar música por ID inexistente
+### Esperado: 404 "erro": "Música com id 999 não encontrada"
 GET {{baseUrl}}/api/musicas/999
 
 
-### POST - Criar música
-
+### 4. POST - Criar uma nova música
+### Esperado: 201
 POST {{baseUrl}}/api/musicas
 Content-Type: application/json
 
@@ -26,18 +30,18 @@ Content-Type: application/json
 }
 
 
-### POST - Sem artista
-
+### 5. POST - Criar música sem artista
+### Esperado: 400
 POST {{baseUrl}}/api/musicas
 Content-Type: application/json
 
 {
-    "nome": "Faltando artista"
+    "erro": "Campos obrigatórios: nome, artista"
 }
 
 
-### PUT - Atualizar
-
+### 6. PUT - Atualizar uma música existente
+### Esperado: 200
 PUT {{baseUrl}}/api/musicas/1
 Content-Type: application/json
 
@@ -47,27 +51,25 @@ Content-Type: application/json
 }
 
 
-### PUT - Música inexistente
-
+### 7. PUT - Atualizar música inexistente
+### Esperado: 404 
 PUT {{baseUrl}}/api/musicas/999
 Content-Type: application/json
 
 {
-    "nome": "Nao existe",
-    "artista": "Ninguem"
+    "erro": "Música com id 999 não encontrada"
 }
 
 
-### DELETE - Remover
-
+### 8. DELETE - Remover uma música
+### Esperado: 200
 DELETE {{baseUrl}}/api/musicas/2
 
 
-### DELETE - Música inexistente
-
+### 9. DELETE - Remover música inexistente
+### Esperado: 404
 DELETE {{baseUrl}}/api/musicas/999
 
 
-### GET - Estado final
-
+### 10. GET - Verificar estado final
 GET {{baseUrl}}/api/musicas
